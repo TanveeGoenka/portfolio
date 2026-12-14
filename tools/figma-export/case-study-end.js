@@ -82,7 +82,7 @@ function caseStudyEnd(slug) {
         ${list(p.learned)}
       </div>
       <div class="cs-end__col">
-        <h3 class="cs-end__title">What I’d do next</h3>
+        <h3 class="cs-end__title" id="cs-next">What I’d do next</h3>
         ${list(p.next)}
       </div>
     </div>

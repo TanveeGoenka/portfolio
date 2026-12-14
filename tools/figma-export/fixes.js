@@ -13,7 +13,7 @@
 // Plus, per page: ALTS (image file -> alt text), DEMOTE (headings that are really labels -> <p>),
 // PROMOTE (text -> heading tag); EYEBROW_CLASSES fixes the eyebrow colour in the generated stylesheet.
 
-const SITE = 'https://tanveegoenka.github.io/portfolio/';
+const SITE = 'https://tanveegoenka.netlify.app/';
 
 // Section eyebrows ("Methodology", "Context", ...) were #90a7af on white, 2.5:1. Same hue, 5.2:1.
 const EYEBROW = ['color:#90a7af', 'color:#587178'];
@@ -29,6 +29,20 @@ const PAGES = {
       { find: 'I ideated a strategies for Indian Bank', replace: 'I ideated strategies for Indian Bank' },
       { find: 'four pillar. These initiatives', replace: 'four pillars. These initiatives' },
       { find: 'holds market capital of 0.78.', replace: 'holds market capital of ₹0.78 lakh crore.' },
+      // the methodology timeline lists a Testing phase the page never shows: mark it as planned, not done,
+      // and point to "What I'd do next" (approved 14 Dec 2026). Chips go from filled to dashed outline.
+      {
+        find: '<p class="t19" style="width:195.67px;height:44.18px;left:825.25px;top:41.81px;"><span class="ln">Testing</span></p>',
+        replace: '<p class="t19" style="width:195.67px;height:44.18px;left:825.25px;top:41.81px;color:#8a5d00;"><span class="ln">Testing</span></p>',
+      },
+      {
+        find: '<div class="b8" style="width:146px;height:24.91px;left:0;top:0;transform-origin:0 0;transform:matrix(1,0.0041,-0.0083,1,829.4375,371.4199)"><p class="t20" style="width:130px;height:18px;left:8px;top:3.45px;">',
+        replace: '<div class="b8" style="width:146px;height:24.91px;left:0;top:0;transform-origin:0 0;transform:matrix(1,0.0041,-0.0083,1,829.4375,371.4199);background:#fff;outline:1px dashed #8a5d00;outline-offset:-1px;"><p class="t20" style="width:130px;height:18px;left:8px;top:3.45px;color:#8a5d00;">',
+      },
+      {
+        find: '<div class="b8" style="width:90px;height:25.17px;left:0;top:0;transform-origin:0 0;transform:matrix(1,0.0041,-0.0083,1,167.6287,0)"><p class="t20" style="width:74px;height:18px;left:8px;top:3.59px;">',
+        replace: '<div class="b8" style="width:90px;height:25.17px;left:0;top:0;transform-origin:0 0;transform:matrix(1,0.0041,-0.0083,1,167.6287,0);background:#fff;outline:1px dashed #8a5d00;outline-offset:-1px;"><p class="t20" style="width:74px;height:18px;left:8px;top:3.59px;color:#8a5d00;">',
+      },
       // a stray "Create Link" button component left under the brand photography
       { block: '<div class="b83" style="width:334.43px;height:40.36px;left:801.57px;top:1559.73px">', replace: '' },
       { block: '<div class="m-block" style="margin-top:11px"><div class="m-inline m-card" style="gap:8px;background:#0a2a72;border-radius:20px;padding:10px;">', replace: '' },
