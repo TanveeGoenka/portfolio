@@ -19,7 +19,7 @@ function icon(name, cls = '') {
 function header({ base = '' } = {}) {
   return `<a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header dots-head">
-    <a class="id" href="${base}#top"><strong>Tanvee Goenka</strong><span>Strategy &amp; Service Designer</span></a>
+    <a class="id" href="${base}#top"><strong>Tanvee Goenka</strong><span>Strategy &amp; Product Designer</span></a>
     <nav class="dots-nav" aria-label="Main">
       <a href="${base}#work">Work</a>
       <a href="${base}#thinking">How I think</a>
@@ -41,7 +41,7 @@ function footer() {
     </ul>
   </div>
   <div class="strip" aria-hidden="true"></div>
-  <p class="dots-foot__foot">&copy; 2026 Tanvee Goenka &middot; Strategy &amp; Service Designer</p>
+  <p class="dots-foot__foot">&copy; 2026 Tanvee Goenka &middot; Strategy &amp; Product Designer</p>
 </footer>`;
 }
 
